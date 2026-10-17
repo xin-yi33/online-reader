@@ -1,0 +1,8 @@
+这些字体放在网站自己的静态目录里，打开页面时不再从网上现取。
+
+思源宋体、思源黑体：SIL Open Font License 1.1，Google Noto。文件是简体常用字子集。
+霞鹜文楷、霞鹜文楷屏幕版：SIL Open Font License 1.1，上游 lxgw/LxgwWenKai。
+霞鹜新致宋：SIL Open Font License 1.1，上游 lxgw/LxgwNeoZhiSong v1.026。
+朱雀仿宋：SIL Open Font License 1.1，上游 TrionesType/zhuque v0.212。
+
+完整许可证见同目录 OFL.txt。
