@@ -293,12 +293,10 @@ def register(app: Flask) -> None:
         if path and target.is_file():
             # vite 产物带内容哈希，可长缓存；字体同理；index.html 不缓存
             if path.startswith("assets/"):
-                return send_from_directory(dist, path, max_age=31_536_000, immutable=True)
+                response = send_from_directory(dist, path, max_age=31_536_000)
+                response.headers["Cache-Control"] = "public, max-age=31536000, immutable"
+                return response
             if path.startswith("fonts/"):
                 return send_from_directory(dist, path, max_age=2_592_000)
             return send_from_directory(dist, path, max_age=3600)
         return send_from_directory(dist, "index.html", max_age=0)
-
-
-def shanghai_unused(value: str) -> str:
-    return shanghai_text(value)

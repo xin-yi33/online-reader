@@ -266,7 +266,7 @@ input[type="file"] { padding: 8px 0; border: 0; background: transparent; }
   top: 0;
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  grid-template-rows: repeat(5, minmax(0, 1fr));
+  grid-template-rows: repeat(3, minmax(0, 1fr));
   gap: 14px 16px;
   height: calc(100vh - 200px);
   overflow: hidden;
@@ -380,8 +380,8 @@ input[type="file"] { padding: 8px 0; border: 0; background: transparent; }
   overflow: hidden;
   writing-mode: vertical-rl;
   font-family: "Songti SC", "STSong", "Noto Serif SC", serif;
-  font-size: 20px;
-  font-size: clamp(14px, 10.5cqw, 30px);
+  font-size: 18px;
+  font-size: clamp(10px, 10.5cqw, 30px);
   line-height: 1.25;
   letter-spacing: 0.14em;
   color: #3a2c1e;

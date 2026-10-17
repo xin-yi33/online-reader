@@ -42,7 +42,7 @@ function measure() {
   columns.value = width >= 1200 ? 4 : width >= 800 ? 2 : 1;
 }
 
-const capacity = computed(() => columns.value * 5);
+const capacity = computed(() => columns.value * 3);
 const visible = computed(() => {
   const start = slot.value * capacity.value;
   return props.items.slice(start, start + capacity.value);

@@ -1,3 +1,5 @@
+"""开发入口。生产请用 python -m reader.serve（Waitress），见 README.md。"""
+
 from reader.web import create_app
 
 app = create_app()

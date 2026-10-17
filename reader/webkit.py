@@ -46,7 +46,6 @@ from .core import (
     password_ok,
     rank_for,
     reading_label,
-    shanghai_text,
     slice_page,
     utcnow,
     valid_username,
