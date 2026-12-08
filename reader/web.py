@@ -6,7 +6,7 @@ from flask import Flask, g, request
 from werkzeug.exceptions import HTTPException, RequestEntityTooLarge
 from werkzeug.middleware.proxy_fix import ProxyFix
 
-from . import config
+from . import config, redis_client
 from .db import connect, init_db
 from .routes import register as register_routes
 from .webkit import csrf_ok, fail, load_user
@@ -68,6 +68,7 @@ def create_app() -> Flask:
 
     @app.teardown_request
     def close_db(_exc):
+        redis_client.release_locks()
         db = g.pop("db", None)
         if db is not None:
             db.close()

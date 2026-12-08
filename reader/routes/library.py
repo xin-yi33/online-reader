@@ -227,6 +227,9 @@ def register(app: Flask) -> None:
         denied = require_user()
         if denied:
             return denied
+        # 串行化"查配额再写入"：并发两个上传不能一起越过配额线
+        if not hold_lock(f"upload:{g.user['id']}", ttl_ms=60_000):
+            return fail("RATE_LIMITED", message="有上传正在进行，请完成后再试")
         if request.form.get("rights_confirmed") != "true":
             return fail("RIGHTS_REQUIRED")
         upload = request.files.get("file")

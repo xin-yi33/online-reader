@@ -1,0 +1,20 @@
+@startuml
+skinparam dpi 150
+skinparam defaultFontName "Microsoft YaHei"
+title 在线阅读系统——顶层数据流图（上下文图）
+
+actor "读者/用户" as reader
+actor "访客" as guest
+entity "图书文件源" as filesrc
+entity "邮件/通知通道（预留）" as mail
+usecase "在线阅读系统" as sys
+
+guest --> sys : 注册信息、登录凭证、\n验证码答案、找回密码请求
+sys --> guest : 验证码题目、注册结果、\n临时密码（演示）
+
+reader --> sys : 会话凭证、书籍上传文件、\n查找关键词、阅读行为\n（进度/心跳/书签/划线）、\n设置与主题、充值打赏请求
+sys --> reader : 书籍列表与详情、章节正文、\n封面图、个人数据\n（进度/书签/划线/钱包/评级）、\n下载文件、主题资源
+
+filesrc --> sys : txt / epub 文件内容
+sys ..> mail : 找回密码通知（生产预留）
+@enduml

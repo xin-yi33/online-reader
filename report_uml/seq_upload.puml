@@ -1,0 +1,39 @@
+@startuml
+skinparam dpi 150
+skinparam defaultFontName "Microsoft YaHei"
+title 顺序图——用例「上传书籍」
+actor "上传者" as u
+participant "上传页面\n(Vue)" as ui
+participant "API路由\n(Flask)" as api
+participant "互斥锁\n(Redis)" as lock
+participant "书籍解析器\n(books.py)" as parser
+database "SQLite" as db
+participant "文件存储" as fs
+
+u -> ui : 选择txt/epub文件\n勾选使用权确认
+ui -> api : POST /api/v1/books\n(multipart + X-CSRF-Token)
+api -> api : 校验会话与CSRF令牌
+api -> lock : SET lock:upload:{uid} NX PX
+lock --> api : 取锁成功
+api -> api : 读文件，校验大小(≤30MB)与后缀
+api -> db : 查询该用户已用配额
+db --> api : 本数n / 字节s
+alt 超出配额(100本/200MB)
+  api --> ui : 429 QUOTA_EXCEEDED
+else 配额内
+  api -> parser : decode_txt() / epub_chapters()
+  alt 解析失败
+    parser --> api : 编码错误/格式错误
+    api --> ui : 400 ENCODING/FILE_TYPE
+  else 解析成功
+    parser --> api : chapters[]
+    api -> fs : 写书籍文件与封面PNG
+    api -> db : INSERT books + N×chapters
+    api -> db : UPDATE 字数与章节数
+    db --> api : book_id
+    api --> ui : 201 {book, chapters}
+  end
+end
+api -> lock : teardown 释放锁
+ui --> u : 书架上出现新书卡片
+@enduml

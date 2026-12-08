@@ -1,0 +1,31 @@
+@startuml
+skinparam dpi 150
+skinparam defaultFontName "Microsoft YaHei"
+title 顺序图——用例「打赏书籍」
+actor "读者" as r
+participant "书籍详情页" as ui
+participant "API路由" as api
+participant "互斥锁\n(Redis)" as lock
+database "SQLite" as db
+
+r -> ui : 选择打赏金额(10~1000，10的倍数)
+ui -> api : POST /api/v1/books/{id}/tip {coins}
+api -> api : 校验会话、CSRF、书籍可见
+api -> lock : SET lock:tip:{uid} NX PX
+lock --> api : 取锁成功
+api -> api : 校验金额合法区间
+api -> db : UPDATE users SET coin_balance=coin_balance-?\nWHERE id=? AND coin_balance>=?
+db --> api : rowcount
+alt rowcount=0（余额不足）
+  api --> ui : 402 COIN_INSUFFICIENT
+else rowcount=1（原子扣款成功）
+  api -> db : INSERT tips
+  api -> db : UPDATE books SET heat=heat+coins
+  api -> db : INSERT coin_ledger(负delta)
+  api -> db : COMMIT
+  db --> api : ok
+  api --> ui : 200 {coin_balance, heat}
+end
+api -> lock : teardown 释放锁
+ui --> r : 显示新余额与书籍热度
+@enduml

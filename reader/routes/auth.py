@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+import sqlite3
+
 from ..webkit import *
 
 
@@ -52,14 +54,19 @@ def register(app: Flask) -> None:
             g.db.commit()
             return fail("PASSWORD_MISMATCH")
         now = iso(utcnow())
-        g.db.execute(
-            """
-            INSERT INTO users
-              (email, username, password_hash, created_at, settings_json)
-            VALUES (?, ?, ?, ?, ?)
-            """,
-            (email, username, hash_password(payload["password"]), now, json.dumps(DEFAULT_SETTINGS)),
-        )
+        try:
+            g.db.execute(
+                """
+                INSERT INTO users
+                  (email, username, password_hash, created_at, settings_json)
+                VALUES (?, ?, ?, ?, ?)
+                """,
+                (email, username, hash_password(payload["password"]), now, json.dumps(DEFAULT_SETTINGS)),
+            )
+        except sqlite3.IntegrityError:
+            # 并发双注册：先查再写挡不住，由 UNIQUE 兜底转成正常文案
+            g.db.rollback()
+            return fail("EMAIL_EXISTS")
         audit("auth.register", email)
         g.db.commit()
         return ok({"redirect": "/login"}, 201)
@@ -172,10 +179,7 @@ def register(app: Flask) -> None:
             (hash_password(temporary), expires, user["id"]),
         )
         g.db.execute("DELETE FROM sessions WHERE user_id = ?", (user["id"],))
-        g.db.execute(
-            "INSERT INTO rate_events (bucket, created_at) VALUES (?, ?)",
-            (bucket, iso(utcnow())),
-        )
+        record_event(bucket, 3600)
         audit("password.reset", email or "")
         g.db.commit()
         return ok(

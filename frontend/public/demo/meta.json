@@ -1,0 +1,705 @@
+{
+ "format": "reader-demo/1",
+ "demo": true,
+ "generated_at": "2026-11-23T05:34:49Z",
+ "page_size": 20,
+ "truncation": {
+  "max_chars": 12000,
+  "notice": "〔静态演示版节选：本章正文已截断，完整内容请在本地运行后端查看〕"
+ },
+ "user": {
+  "id": 2,
+  "email": "test@example.com",
+  "username": "测试",
+  "created_at": "2026-10-15T11:58:23Z",
+  "reading_seconds": 0,
+  "rank": {
+   "code": "child",
+   "name": "书童"
+  },
+  "coin_balance": 300,
+  "avatar": null,
+  "settings": {
+   "font_family": "noto-serif-sc",
+   "font_size_px": 18,
+   "line_height": 1.8,
+   "brightness": 100,
+   "content_width_px": 800,
+   "page_mode": "scroll",
+   "theme_id": 1
+  },
+  "shelf": [],
+  "demo_shelf": [
+   91,
+   67,
+   5,
+   61,
+   89,
+   93,
+   64,
+   87
+  ],
+  "progress": [
+   {
+    "book_id": 91,
+    "chapter_id": 1529,
+    "offset": 0,
+    "progress_ratio": 0.0,
+    "last_read_at": "2026-11-23T05:26:28Z"
+   },
+   {
+    "book_id": 67,
+    "chapter_id": 264,
+    "offset": 0,
+    "progress_ratio": 0.0,
+    "last_read_at": "2026-11-23T04:05:00Z"
+   }
+  ],
+  "theme_unlocks": [],
+  "bookmarks": [],
+  "highlights": [],
+  "ledger": [
+   {
+    "id": 1,
+    "delta": 300,
+    "balance_after": 300,
+    "reason": "recharge",
+    "ref_id": "1",
+    "created_at": "2026-10-15T12:01:34Z"
+   }
+  ]
+ },
+ "books": [
+  {
+   "id": 91,
+   "title": "皇黎一统志",
+   "author": "佚名",
+   "cover": null,
+   "has_cover_image": false,
+   "visibility": "public",
+   "format": "txt",
+   "tags": [
+    "公版"
+   ],
+   "word_count": 48136,
+   "chapter_count": 4,
+   "file_size": 318931,
+   "heat": 0,
+   "read_user_count": 2,
+   "owner_user_id": 1,
+   "source_word_count": 106321,
+   "truncated_chapters": 4
+  },
+  {
+   "id": 67,
+   "title": "杨乃武与小白菜",
+   "author": "佚名",
+   "cover": null,
+   "has_cover_image": false,
+   "visibility": "public",
+   "format": "txt",
+   "tags": [
+    "公版"
+   ],
+   "word_count": 198125,
+   "chapter_count": 43,
+   "file_size": 597383,
+   "heat": 0,
+   "read_user_count": 2,
+   "owner_user_id": 1,
+   "source_word_count": 198125,
+   "truncated_chapters": 0
+  },
+  {
+   "id": 5,
+   "title": "世无匹",
+   "author": "佚名",
+   "cover": null,
+   "has_cover_image": false,
+   "visibility": "public",
+   "format": "txt",
+   "tags": [
+    "公版"
+   ],
+   "word_count": 94543,
+   "chapter_count": 17,
+   "file_size": 284506,
+   "heat": 0,
+   "read_user_count": 1,
+   "owner_user_id": 1,
+   "source_word_count": 94543,
+   "truncated_chapters": 0
+  },
+  {
+   "id": 61,
+   "title": "斯文变相",
+   "author": "佚名",
+   "cover": null,
+   "has_cover_image": false,
+   "visibility": "public",
+   "format": "txt",
+   "tags": [
+    "公版"
+   ],
+   "word_count": 38453,
+   "chapter_count": 10,
+   "file_size": 116228,
+   "heat": 0,
+   "read_user_count": 0,
+   "owner_user_id": 1,
+   "source_word_count": 38453,
+   "truncated_chapters": 0
+  },
+  {
+   "id": 89,
+   "title": "发财秘诀",
+   "author": "佚名",
+   "cover": null,
+   "has_cover_image": false,
+   "visibility": "public",
+   "format": "txt",
+   "tags": [
+    "公版"
+   ],
+   "word_count": 39942,
+   "chapter_count": 10,
+   "file_size": 119756,
+   "heat": 0,
+   "read_user_count": 0,
+   "owner_user_id": 1,
+   "source_word_count": 39942,
+   "truncated_chapters": 0
+  },
+  {
+   "id": 93,
+   "title": "禽海石",
+   "author": "佚名",
+   "cover": null,
+   "has_cover_image": false,
+   "visibility": "public",
+   "format": "txt",
+   "tags": [
+    "公版"
+   ],
+   "word_count": 41613,
+   "chapter_count": 11,
+   "file_size": 125385,
+   "heat": 0,
+   "read_user_count": 0,
+   "owner_user_id": 1,
+   "source_word_count": 41613,
+   "truncated_chapters": 0
+  },
+  {
+   "id": 64,
+   "title": "春秋配",
+   "author": "佚名",
+   "cover": null,
+   "has_cover_image": false,
+   "visibility": "public",
+   "format": "txt",
+   "tags": [
+    "公版"
+   ],
+   "word_count": 41792,
+   "chapter_count": 16,
+   "file_size": 126586,
+   "heat": 0,
+   "read_user_count": 0,
+   "owner_user_id": 1,
+   "source_word_count": 41792,
+   "truncated_chapters": 0
+  },
+  {
+   "id": 87,
+   "title": "疗妒缘",
+   "author": "佚名",
+   "cover": null,
+   "has_cover_image": false,
+   "visibility": "public",
+   "format": "txt",
+   "tags": [
+    "公版"
+   ],
+   "word_count": 42518,
+   "chapter_count": 8,
+   "file_size": 128130,
+   "heat": 0,
+   "read_user_count": 0,
+   "owner_user_id": 1,
+   "source_word_count": 42518,
+   "truncated_chapters": 0
+  },
+  {
+   "id": 82,
+   "title": "炎凉岸",
+   "author": "佚名",
+   "cover": null,
+   "has_cover_image": false,
+   "visibility": "public",
+   "format": "txt",
+   "tags": [
+    "公版"
+   ],
+   "word_count": 43922,
+   "chapter_count": 8,
+   "file_size": 132523,
+   "heat": 0,
+   "read_user_count": 0,
+   "owner_user_id": 1,
+   "source_word_count": 43922,
+   "truncated_chapters": 0
+  },
+  {
+   "id": 10,
+   "title": "六月霜",
+   "author": "佚名",
+   "cover": null,
+   "has_cover_image": false,
+   "visibility": "public",
+   "format": "txt",
+   "tags": [
+    "公版"
+   ],
+   "word_count": 51908,
+   "chapter_count": 12,
+   "file_size": 156565,
+   "heat": 0,
+   "read_user_count": 0,
+   "owner_user_id": 1,
+   "source_word_count": 51908,
+   "truncated_chapters": 0
+  },
+  {
+   "id": 50,
+   "title": "宜春香质",
+   "author": "佚名",
+   "cover": null,
+   "has_cover_image": false,
+   "visibility": "public",
+   "format": "txt",
+   "tags": [
+    "公版"
+   ],
+   "word_count": 54370,
+   "chapter_count": 20,
+   "file_size": 164036,
+   "heat": 0,
+   "read_user_count": 0,
+   "owner_user_id": 1,
+   "source_word_count": 54370,
+   "truncated_chapters": 0
+  },
+  {
+   "id": 53,
+   "title": "幻中游",
+   "author": "佚名",
+   "cover": null,
+   "has_cover_image": false,
+   "visibility": "public",
+   "format": "txt",
+   "tags": [
+    "公版"
+   ],
+   "word_count": 56842,
+   "chapter_count": 18,
+   "file_size": 171196,
+   "heat": 0,
+   "read_user_count": 0,
+   "owner_user_id": 1,
+   "source_word_count": 56842,
+   "truncated_chapters": 0
+  }
+ ],
+ "themes": [
+  {
+   "id": 1,
+   "code": "light",
+   "name": "浅色",
+   "kind": "preset",
+   "background": "#F7F3E8",
+   "text_color": "#2B2B2B",
+   "font_family": "noto-serif-sc",
+   "price_coins": 0,
+   "unlocked": true,
+   "applied": true,
+   "preview_text": "永夜有光"
+  },
+  {
+   "id": 2,
+   "code": "dark",
+   "name": "深色",
+   "kind": "preset",
+   "background": "#1C1C1C",
+   "text_color": "#E8E4DC",
+   "font_family": "noto-serif-sc",
+   "price_coins": 0,
+   "unlocked": true,
+   "applied": false,
+   "preview_text": "永夜有光"
+  },
+  {
+   "id": 3,
+   "code": "wood",
+   "name": "木质黄",
+   "kind": "preset",
+   "background": "#E7D3A1",
+   "text_color": "#3F2E16",
+   "font_family": "noto-serif-sc",
+   "price_coins": 0,
+   "unlocked": true,
+   "applied": false,
+   "preview_text": "永夜有光"
+  },
+  {
+   "id": 4,
+   "code": "green",
+   "name": "护眼绿",
+   "kind": "preset",
+   "background": "#D7E6D2",
+   "text_color": "#243126",
+   "font_family": "noto-serif-sc",
+   "price_coins": 0,
+   "unlocked": true,
+   "applied": false,
+   "preview_text": "永夜有光"
+  },
+  {
+   "id": 5,
+   "code": "sepia",
+   "name": "暖褐",
+   "kind": "preset",
+   "background": "#F3E6D4",
+   "text_color": "#4A3728",
+   "font_family": "noto-serif-sc",
+   "price_coins": 0,
+   "unlocked": true,
+   "applied": false,
+   "preview_text": "永夜有光"
+  },
+  {
+   "id": 6,
+   "code": "night",
+   "name": "深夜蓝",
+   "kind": "preset",
+   "background": "#172033",
+   "text_color": "#D7E2F2",
+   "font_family": "noto-serif-sc",
+   "price_coins": 0,
+   "unlocked": true,
+   "applied": false,
+   "preview_text": "永夜有光"
+  },
+  {
+   "id": 7,
+   "code": "paper",
+   "name": "竹纸",
+   "kind": "preset",
+   "background": "#F3F0E6",
+   "text_color": "#33302A",
+   "font_family": "noto-serif-sc",
+   "price_coins": 0,
+   "unlocked": true,
+   "applied": false,
+   "preview_text": "永夜有光"
+  },
+  {
+   "id": 8,
+   "code": "ink",
+   "name": "松烟",
+   "kind": "preset",
+   "background": "#111111",
+   "text_color": "#F2F2F2",
+   "font_family": "noto-serif-sc",
+   "price_coins": 0,
+   "unlocked": true,
+   "applied": false,
+   "preview_text": "永夜有光"
+  },
+  {
+   "id": 9,
+   "code": "moss",
+   "name": "苔色",
+   "kind": "preset",
+   "background": "#243028",
+   "text_color": "#E4EFE4",
+   "font_family": "noto-serif-sc",
+   "price_coins": 20,
+   "unlocked": false,
+   "applied": false,
+   "preview_text": "永夜有光"
+  },
+  {
+   "id": 10,
+   "code": "lake",
+   "name": "湖青",
+   "kind": "preset",
+   "background": "#D5E4E4",
+   "text_color": "#1D3333",
+   "font_family": "noto-serif-sc",
+   "price_coins": 20,
+   "unlocked": false,
+   "applied": false,
+   "preview_text": "永夜有光"
+  },
+  {
+   "id": 11,
+   "code": "dusk",
+   "name": "暮色",
+   "kind": "preset",
+   "background": "#3B2A3A",
+   "text_color": "#F3E4EE",
+   "font_family": "noto-serif-sc",
+   "price_coins": 20,
+   "unlocked": false,
+   "applied": false,
+   "preview_text": "永夜有光"
+  },
+  {
+   "id": 12,
+   "code": "sand",
+   "name": "沙色",
+   "kind": "preset",
+   "background": "#E9DCC6",
+   "text_color": "#3E3426",
+   "font_family": "noto-serif-sc",
+   "price_coins": 30,
+   "unlocked": false,
+   "applied": false,
+   "preview_text": "永夜有光"
+  },
+  {
+   "id": 13,
+   "code": "plum",
+   "name": "梅子",
+   "kind": "preset",
+   "background": "#F6E5EA",
+   "text_color": "#4C2A34",
+   "font_family": "noto-serif-sc",
+   "price_coins": 30,
+   "unlocked": false,
+   "applied": false,
+   "preview_text": "永夜有光"
+  },
+  {
+   "id": 14,
+   "code": "tea",
+   "name": "茶汤",
+   "kind": "preset",
+   "background": "#EFE2C9",
+   "text_color": "#3A2E1E",
+   "font_family": "noto-serif-sc",
+   "price_coins": 30,
+   "unlocked": false,
+   "applied": false,
+   "preview_text": "永夜有光"
+  },
+  {
+   "id": 15,
+   "code": "slate",
+   "name": "石板",
+   "kind": "preset",
+   "background": "#2E343B",
+   "text_color": "#E6E8EB",
+   "font_family": "noto-serif-sc",
+   "price_coins": 40,
+   "unlocked": false,
+   "applied": false,
+   "preview_text": "永夜有光"
+  },
+  {
+   "id": 16,
+   "code": "dawn",
+   "name": "晨雾",
+   "kind": "preset",
+   "background": "#E8EEF2",
+   "text_color": "#243039",
+   "font_family": "noto-serif-sc",
+   "price_coins": 40,
+   "unlocked": false,
+   "applied": false,
+   "preview_text": "永夜有光"
+  },
+  {
+   "id": 17,
+   "code": "cinnabar",
+   "name": "朱砂",
+   "kind": "preset",
+   "background": "#F8E8E2",
+   "text_color": "#4A241C",
+   "font_family": "noto-serif-sc",
+   "price_coins": 60,
+   "unlocked": false,
+   "applied": false,
+   "preview_text": "永夜有光"
+  },
+  {
+   "id": 18,
+   "code": "pine",
+   "name": "松绿",
+   "kind": "preset",
+   "background": "#1E2A24",
+   "text_color": "#E5F0E6",
+   "font_family": "noto-serif-sc",
+   "price_coins": 60,
+   "unlocked": false,
+   "applied": false,
+   "preview_text": "永夜有光"
+  },
+  {
+   "id": 19,
+   "code": "goldleaf",
+   "name": "金箔",
+   "kind": "preset",
+   "background": "#F4E7C5",
+   "text_color": "#3D3112",
+   "font_family": "noto-serif-sc",
+   "price_coins": 80,
+   "unlocked": false,
+   "applied": false,
+   "preview_text": "永夜有光"
+  },
+  {
+   "id": 20,
+   "code": "abyss",
+   "name": "渊色",
+   "kind": "preset",
+   "background": "#0E141C",
+   "text_color": "#D5DDEA",
+   "font_family": "noto-serif-sc",
+   "price_coins": 100,
+   "unlocked": false,
+   "applied": false,
+   "preview_text": "永夜有光"
+  }
+ ],
+ "packages": [
+  {
+   "code": "p6",
+   "name": "小小书库",
+   "price_label": "6",
+   "coins": 60,
+   "bonus_label": "无加赠"
+  },
+  {
+   "code": "p30",
+   "name": "入门书库",
+   "price_label": "30",
+   "coins": 300,
+   "bonus_label": "含加赠 30"
+  },
+  {
+   "code": "p68",
+   "name": "进阶书库",
+   "price_label": "68",
+   "coins": 680,
+   "bonus_label": "含加赠 80"
+  },
+  {
+   "code": "p128",
+   "name": "私家书架",
+   "price_label": "128",
+   "coins": 1280,
+   "bonus_label": "含加赠 180"
+  },
+  {
+   "code": "p328",
+   "name": "藏书楼",
+   "price_label": "328",
+   "coins": 3280,
+   "bonus_label": "含加赠 480"
+  },
+  {
+   "code": "p648",
+   "name": "翰林院",
+   "price_label": "648",
+   "coins": 6480,
+   "bonus_label": "含加赠 1000"
+  }
+ ],
+ "fonts": [
+  {
+   "code": "noto-serif-sc",
+   "name": "思源宋体",
+   "installed": true
+  },
+  {
+   "code": "noto-sans-sc",
+   "name": "思源黑体",
+   "installed": true
+  },
+  {
+   "code": "lxgw-wenkai",
+   "name": "霞鹜文楷",
+   "installed": true
+  },
+  {
+   "code": "lxgw-wenkai-screen",
+   "name": "霞鹜文楷屏幕版",
+   "installed": true
+  },
+  {
+   "code": "zhuque-fangsong",
+   "name": "朱雀仿宋",
+   "installed": true
+  },
+  {
+   "code": "lxgw-neo-zhisong",
+   "name": "霞鹜新致宋",
+   "installed": true
+  }
+ ],
+ "ranks": [
+  {
+   "code": "child",
+   "name": "书童",
+   "min_seconds": 0
+  },
+  {
+   "code": "scholar",
+   "name": "书生",
+   "min_seconds": 3600
+  },
+  {
+   "code": "xiucai",
+   "name": "秀才",
+   "min_seconds": 36000
+  },
+  {
+   "code": "juren",
+   "name": "举人",
+   "min_seconds": 180000
+  },
+  {
+   "code": "jinshi",
+   "name": "进士",
+   "min_seconds": 720000
+  },
+  {
+   "code": "hanlin",
+   "name": "翰林",
+   "min_seconds": 1800000
+  }
+ ],
+ "wallet": {
+  "coin_balance": 300,
+  "demo_notice": "演示充值，不会产生真实支付"
+ },
+ "counts": {
+  "books": 12,
+  "chapters": 177,
+  "truncated_chapters": 4,
+  "themes": 20,
+  "dropped_books": []
+ },
+ "demo_shelf": [
+  91,
+  67,
+  5,
+  61,
+  89,
+  93,
+  64,
+  87
+ ]
+}

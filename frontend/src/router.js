@@ -1,4 +1,4 @@
-import { createRouter, createWebHistory } from "vue-router";
+import { createRouter, createWebHistory, createWebHashHistory } from "vue-router";
 import { refreshSession, session, setAuthRedirect } from "./api";
 import Login from "./views/Login.vue";
 import Register from "./views/Register.vue";
@@ -18,8 +18,12 @@ import Themes from "./views/Themes.vue";
 import Reader from "./views/Reader.vue";
 import NotFound from "./views/NotFound.vue";
 
+// GitHub Pages 没有 SPA 回退：静态托管上刷新 /read/12 会 404，
+// 所以演示构建改用 hash 路由（/#/read/12）；真后端仍然是 history 路由。
+const DEMO = import.meta.env.VITE_DEMO === "1";
+
 export const router = createRouter({
-  history: createWebHistory(),
+  history: DEMO ? createWebHashHistory() : createWebHistory(),
   routes: [
     { path: "/", redirect: "/console" },
     { path: "/login", component: Login },

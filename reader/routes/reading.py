@@ -108,17 +108,23 @@ def register(app: Flask) -> None:
         if all(flag is True for flag in flags):
             progress = progress_row(g.user["id"], book_id)
             last_read = parse_iso(progress["last_read_at"]) if progress else None
-            last_beat = parse_iso(g.user["last_heartbeat_at"])
             fresh = last_read is not None and (now - last_read).total_seconds() <= 120
-            spaced = last_beat is None or (now - last_beat).total_seconds() >= 25
-            if fresh and spaced:
+            if fresh:
+                # 25s 间隔放进 UPDATE 条件里：并发心跳只有一个能通过，不会双倍计时
                 counted = min(60, max(1, delta))
-                g.db.execute(
-                    "UPDATE users SET reading_seconds = reading_seconds + ?, last_heartbeat_at = ? WHERE id = ?",
-                    (counted, iso(now), g.user["id"]),
+                cutoff = iso(now - timedelta(seconds=25))
+                cursor = g.db.execute(
+                    """
+                    UPDATE users SET reading_seconds = reading_seconds + ?, last_heartbeat_at = ?
+                    WHERE id = ? AND (last_heartbeat_at IS NULL OR last_heartbeat_at <= ?)
+                    """,
+                    (counted, iso(now), g.user["id"], cutoff),
                 )
-                g.db.commit()
-                g.user = fresh_user(g.user["id"])
+                if cursor.rowcount == 1:
+                    g.db.commit()
+                    g.user = fresh_user(g.user["id"])
+                else:
+                    counted = 0
         seconds = int(g.user["reading_seconds"])
         return ok(
             {

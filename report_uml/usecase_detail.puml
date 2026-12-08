@@ -1,0 +1,44 @@
+@startuml
+skinparam dpi 150
+skinparam defaultFontName "Microsoft YaHei"
+title 细化用例图——阅读域与书币域的《使用》《扩展》关系
+left to right direction
+actor "注册用户" as user
+
+rectangle "在线阅读系统（阅读域）" {
+  usecase "在线阅读" as read
+  usecase "校验登录会话" as sess
+  usecase "保存阅读进度" as prog
+  usecase "心跳累计阅读时长" as hb
+  usecase "调节字号/亮度/主题色" as tune
+  usecase "听书" as tts
+  usecase "收藏本书" as fav
+  usecase "书签与划线" as mark
+}
+rectangle "在线阅读系统（书币域）" {
+  usecase "演示充值" as rech
+  usecase "解锁付费主题" as unlock
+  usecase "打赏书籍" as tip
+  usecase "扣减书币" as charge
+  usecase "写入书币流水" as ledger
+}
+
+user --> read
+read ..> sess : <<use>>
+read ..> prog : <<use>>
+prog ..> hb : <<use>>
+read <.. tune : <<extend>>
+read <.. tts : <<extend>>
+read <.. fav : <<extend>>
+read <.. mark : <<extend>>
+
+user --> rech
+user --> unlock
+user --> tip
+unlock ..> charge : <<use>>
+tip ..> charge : <<use>>
+charge ..> ledger : <<use>>
+rech ..> ledger : <<use>>
+unlock <.. sess : <<extend>>会话失效时
+tip <.. sess : <<extend>>会话失效时
+@enduml

@@ -1,0 +1,86 @@
+name: pages
+
+# GitHub Pages 纯静态演示：把 frontend/dist-demo 发布成站点。
+# 演示数据（frontend/public/demo/）是提交进仓库的快照，CI 里没有 data/reader.db，也不跑导出脚本。
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+
+      - name: Install dependencies
+        working-directory: frontend
+        run: npm ci
+
+      - name: Verify demo snapshot is committed
+        run: |
+          set -euo pipefail
+          test -f frontend/public/demo/meta.json || {
+            echo "::error::frontend/public/demo/meta.json 缺失。请在本地执行 python tools/export_demo.py 并提交 frontend/public/demo/。"
+            exit 1
+          }
+          test -d frontend/public/demo/books || {
+            echo "::error::frontend/public/demo/books 缺失，演示数据不完整。"
+            exit 1
+          }
+          echo "演示数据体积："
+          du -sh frontend/public/demo
+          ls frontend/public/demo/books | wc -l
+
+      - name: Build demo bundle (VITE_DEMO=1, base ./)
+        working-directory: frontend
+        run: npm run build:demo
+
+      - name: Check demo output
+        run: |
+          set -euo pipefail
+          test -f frontend/dist-demo/index.html
+          test -f frontend/dist-demo/demo/meta.json
+          grep -q 'src="\./assets/' frontend/dist-demo/index.html || {
+            echo "::error::dist-demo/index.html 没有使用相对 ./assets 路径，base 配置可能被改坏了。"
+            exit 1
+          }
+          echo "dist-demo 体积："
+          du -sh frontend/dist-demo
+
+      - name: Configure Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: frontend/dist-demo
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

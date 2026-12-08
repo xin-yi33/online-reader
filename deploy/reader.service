@@ -1,0 +1,24 @@
+[Unit]
+Description=Online Reader (Waitress)
+After=network-online.target redis-server.service
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=reader
+Group=reader
+WorkingDirectory=/opt/reader
+Environment=PYTHONDONTWRITEBYTECODE=1
+EnvironmentFile=/opt/reader/deploy/reader.env
+ExecStart=/opt/reader/.venv/bin/python -m reader.serve
+Restart=always
+RestartSec=2
+# 加固：只需要写数据目录，其余文件系统只读
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=full
+ProtectHome=true
+ReadWritePaths=/opt/reader/data
+
+[Install]
+WantedBy=multi-user.target

@@ -85,6 +85,9 @@ def register(app: Flask) -> None:
         denied = require_user()
         if denied:
             return denied
+        # 并发双击会重复扣款再撞 unlocks 主键；锁把第二次请求挡成可读错误
+        if not hold_lock(f"theme:{g.user['id']}", ttl_ms=10_000):
+            return fail("RATE_LIMITED", message="操作进行中，请稍后再试")
         theme = theme_by_id(theme_id)
         if theme is None or (theme["kind"] == "custom" and theme["owner_user_id"] != g.user["id"]):
             return fail("NOT_FOUND")
@@ -158,6 +161,8 @@ def register(app: Flask) -> None:
         denied = require_user()
         if denied:
             return denied
+        if not hold_lock(f"recharge:{g.user['id']}", ttl_ms=10_000):
+            return fail("RATE_LIMITED", message="操作进行中，请稍后再试")
         if not config.demo_recharge_enabled():
             return fail("NOT_FOUND")
         payload = request.get_json(silent=True) or {}
@@ -213,6 +218,9 @@ def register(app: Flask) -> None:
         book = load_book(book_id)
         if not can_see(book, g.user["id"]):
             return fail("BOOK_NOT_FOUND")
+        # 双击/重连重试的并发打赏挡在锁外，避免误扣两次
+        if not hold_lock(f"tip:{g.user['id']}", ttl_ms=10_000):
+            return fail("RATE_LIMITED", message="操作进行中，请稍后再试")
         payload = request.get_json(silent=True) or {}
         try:
             coins = int(payload.get("coins"))

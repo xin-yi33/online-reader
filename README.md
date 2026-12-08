@@ -2,6 +2,16 @@
 
 Flask + SQLite 后端，Vue 3 + Vite 前端的中文在线阅读站。自带公版书库、上传/听书/笔记/主题/书币。
 
+## 一键启动（本机，Windows）
+
+双击项目里的 **`启动在线阅读系统`**（或 `一键启动.bat`）：自动检查依赖 → 按需构建前端 → 后台起 Waitress → 等健康检查通过 → 打开浏览器。
+停止用 `停止服务.bat`，改了后端用 `重启服务.bat`，`重启服务.bat --rebuild` 强制重打包前端。细节见 `启动说明.md`。
+
+## 托管方式
+
+- **真站**：后端是 Flask + SQLite，必须跑 Python 进程；按 `deploy/DEPLOY.md` 部署（systemd + Nginx 或 docker compose），前端 `npm run build` 后由后端同源托管。
+- **GitHub Pages**：只能托管静态文件，直接放 `frontend/dist` 会卡在登录页。仓库带了「纯静态演示模式」（`npm run build:demo`）：数据烘进前端、假后端接管 `/api/v1`、hash 路由，`github.io` 上能浏览书库/搜索/翻章/换主题，但注册、上传、充值是本地演示。步骤见 `deploy/GITHUB_PAGES.md`。
+
 ## 开发
 
 ```bash
@@ -24,6 +34,10 @@ READER_ENV=production READER_BEHIND_PROXY=1 \
 `READER_ENV=production` 下默认：找回密码接口关闭、演示充值接口关闭、Cookie 强制 `Secure`、
 应用内限流仍可开（`READER_RATE_LIMIT=off` 时完全交给网关）。
 
+完整部署步骤（裸机 systemd+Nginx 或 docker compose）、站点配置与运行单元在
+`deploy/` 下，见 `deploy/DEPLOY.md`。配置 `READER_REDIS_URL` 后限流计数与
+关键段互斥锁走 Redis；不配则回落 SQLite，行为不变。
+
 ### 环境变量
 
 | 变量 | 默认 | 说明 |
@@ -31,7 +45,8 @@ READER_ENV=production READER_BEHIND_PROXY=1 \
 | `READER_ENV` | development | `production` 收紧以下默认值 |
 | `READER_BEHIND_PROXY` | 0 | 可信反代层数，>0 启用 ProxyFix |
 | `READER_SECURE_COOKIES` | auto | 1/0；production 默认 1 |
-| `READER_RATE_LIMIT` | db | `off` 时应用不计数，限流交给网关 |
+| `READER_RATE_LIMIT` | auto | `auto` 有 Redis 用 Redis 否则 SQLite；`db` 强制 SQLite；`off` 应用不计数，限流交给网关 |
+| `READER_REDIS_URL` | 空 | 如 `redis://127.0.0.1:6379/0`；启用限流计数与上传/解锁/充值/打赏互斥锁 |
 | `READER_PASSWORD_RESET` | auto | `demo` 回显临时密码；production 默认 `disabled` |
 | `READER_RECHARGE` | auto | 演示充值；production 默认 `off` |
 | `READER_QUOTA_BYTES` | 200MB | 单用户上传总量上限 |
@@ -72,6 +87,8 @@ reader/
   backup.py     整库备份到 data/backups/
   serve.py      Waitress 生产入口
   config.py     READER_* 环境变量
+  redis_client.py 可选 Redis：Lua 定窗限流 + 请求级互斥锁（不配 READER_REDIS_URL 则回落 SQLite）
 frontend/       Vue 3 + Vite
-tests/          pytest：接口主路径 + 安全边界
+tests/          pytest：接口主路径 + 安全边界 + Redis 路径（假客户端）
+deploy/         Dockerfile · docker-compose · nginx 双配置 · systemd unit · DEPLOY.md
 ```

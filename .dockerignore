@@ -1,0 +1,11 @@
+.git
+.github
+.pytest_cache
+tests
+data
+**/node_modules
+**/__pycache__
+**/*.pyc
+frontend/dist
+**/*.zip
+!deploy/online-reader-source.zip

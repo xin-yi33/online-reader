@@ -1,9 +1,15 @@
 data/
 frontend/node_modules/
 frontend/dist/
+frontend/dist-demo/
 __pycache__/
 *.pyc
 .pytest_cache/
+.run/
+logs/
+*.lnk
+docs-verify/
 deploy/*.zip
 deploy/*.partial
 *.zip
+.dsh-office-*/

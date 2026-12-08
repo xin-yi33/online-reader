@@ -3,7 +3,8 @@
 - READER_ENV            development(默认) | production
 - READER_BEHIND_PROXY   可信反代层数，>0 时启用 ProxyFix（默认 0）
 - READER_SECURE_COOKIES 1/0；缺省时 production 视为 1，否则跟随请求 scheme
-- READER_RATE_LIMIT     db(默认，应用内 SQLite 限流) | off（交给网关做，见 README）
+- READER_RATE_LIMIT     auto(默认：配了 READER_REDIS_URL 走 Redis，否则 SQLite) | db | off（交给网关做，见 README）
+- READER_REDIS_URL      如 redis://127.0.0.1:6379/0；空=不启用 Redis
 - READER_PASSWORD_RESET demo(响应回显临时密码) | disabled | auto(默认：dev→demo，prod→disabled)
 - READER_RECHARGE      on(演示充值接口可用) | off | auto(默认：dev→on，prod→off)
 - READER_QUOTA_BYTES    单用户书籍文件总字节数上限（默认 200MB）
@@ -43,9 +44,15 @@ def secure_cookies() -> bool | None:
     return True if is_production() else None
 
 
-def rate_limit_db() -> bool:
-    """False 表示限流由网关/反代承担，应用内不再计数。"""
-    return os.environ.get("READER_RATE_LIMIT", "db").strip().lower() != "off"
+def redis_url() -> str | None:
+    url = os.environ.get("READER_REDIS_URL", "").strip()
+    return url or None
+
+
+def rate_limit_mode() -> str:
+    """auto=有 Redis 用 Redis、没有则 SQLite；db=强制 SQLite；off=限流交给网关。"""
+    raw = os.environ.get("READER_RATE_LIMIT", "auto").strip().lower()
+    return raw if raw in {"auto", "db", "off"} else "auto"
 
 
 def password_reset_enabled() -> bool:

@@ -19,6 +19,8 @@ from werkzeug.middleware.proxy_fix import ProxyFix
 
 from . import books as bookfiles
 from . import config
+from . import redis_client
+from .redis_client import hold_lock
 from .core import (
     DEFAULT_SETTINGS,
     FONT_CODES,
@@ -129,9 +131,22 @@ def client_ip() -> str:
     return request.remote_addr or "unknown"
 
 
+def _redis_for_rate() -> object | None:
+    """auto 模式下返回可用 Redis 客户端；db/off 或驱动缺失时 None。"""
+    if config.rate_limit_mode() != "auto":
+        return None
+    return redis_client.get_client()
+
+
 def too_many(bucket: str, limit: int, seconds: int) -> bool:
-    if not config.rate_limit_db():
+    if config.rate_limit_mode() == "off":
         return False
+    client = _redis_for_rate()
+    if client is not None:
+        try:
+            return redis_client.rate_hit(client, bucket, seconds) > limit
+        except Exception:
+            current_app.logger.warning("redis rate_hit failed, fallback to sqlite", exc_info=True)
     now = utcnow()
     cutoff = iso(now - timedelta(seconds=seconds))
     g.db.execute("DELETE FROM rate_events WHERE created_at < ?", (iso(now - timedelta(hours=2)),))
@@ -148,8 +163,14 @@ def too_many(bucket: str, limit: int, seconds: int) -> bool:
 
 
 def count_bucket(bucket: str, seconds: int) -> int:
-    if not config.rate_limit_db():
+    if config.rate_limit_mode() == "off":
         return 0
+    client = _redis_for_rate()
+    if client is not None:
+        try:
+            return redis_client.rate_count(client, bucket)
+        except Exception:
+            current_app.logger.warning("redis rate_count failed, fallback to sqlite", exc_info=True)
     cutoff = iso(utcnow() - timedelta(seconds=seconds))
     row = one(
         g.db,
@@ -157,6 +178,23 @@ def count_bucket(bucket: str, seconds: int) -> int:
         (bucket, cutoff),
     )
     return int(row["n"])
+
+
+def record_event(bucket: str, seconds: int) -> None:
+    """计一次已发生事件（如重置密码成功），窗口须与对应 count_bucket 一致。"""
+    if config.rate_limit_mode() == "off":
+        return
+    client = _redis_for_rate()
+    if client is not None:
+        try:
+            redis_client.rate_hit(client, bucket, seconds)
+            return
+        except Exception:
+            current_app.logger.warning("redis record_event failed, fallback to sqlite", exc_info=True)
+    g.db.execute(
+        "INSERT INTO rate_events (bucket, created_at) VALUES (?, ?)",
+        (bucket, iso(utcnow())),
+    )
 
 
 def set_csrf(response):

@@ -1,0 +1,42 @@
+@startuml
+skinparam dpi 150
+skinparam defaultFontName "Microsoft YaHei"
+title 在线阅读系统——顶层用例图
+left to right direction
+actor "访客" as guest
+actor "注册用户" as user
+actor "上传者" as uploader
+user --|> uploader : 特化（上传过书籍的用户）
+
+rectangle "在线阅读系统" {
+  usecase "注册账号" as UC1
+  usecase "登录 / 退出" as UC2
+  usecase "找回密码" as UC3
+  usecase "浏览推荐与查找书籍" as UC4
+  usecase "管理我的书籍与收藏" as UC5
+  usecase "上传 / 删除书籍" as UC6
+  usecase "在线阅读与进度" as UC7
+  usecase "听书" as UC8
+  usecase "书签与划线笔记" as UC9
+  usecase "查看时长与阅读评级" as UC10
+  usecase "主题与常规设置" as UC11
+  usecase "演示钱包（充值/打赏/流水）" as UC12
+  usecase "账户资料与密码管理" as UC13
+  usecase "下载书籍与源码包" as UC14
+}
+
+guest --> UC1
+guest --> UC2
+guest --> UC3
+user --> UC4
+user --> UC5
+user --> UC7
+user --> UC8
+user --> UC9
+user --> UC10
+user --> UC11
+user --> UC12
+user --> UC13
+user --> UC14
+uploader --> UC6
+@enduml

@@ -1,0 +1,134 @@
+@startuml
+skinparam dpi 150
+skinparam defaultFontName "Microsoft YaHei"
+title 在线阅读系统类图（实体类/边界类/控制类）
+
+package "边界类 <<boundary>>" {
+  class "登录/注册界面" as BLogin
+  class "控制台界面" as BConsole
+  class "阅读器界面" as BReader
+  class "账户/设置界面" as BAccount
+}
+
+package "控制类 <<control>>" {
+  class "认证控制" as CAuth {
+    +校验验证码()
+    +校验口令()
+    +签发会话()
+    +接口限流()
+  }
+  class "书库控制" as CLib {
+    +上传解析()
+    +模糊查找()
+    +推荐()
+    +删除()
+  }
+  class "阅读控制" as CRead {
+    +保存进度()
+    +心跳计时()
+    +书签划线()
+  }
+  class "钱包控制" as CWallet {
+    +演示充值()
+    +打赏()
+    +解锁主题()
+    +记账()
+  }
+  class "主题控制" as CTheme {
+    +自定义主题()
+    +应用主题()
+  }
+}
+
+package "实体类 <<entity>>" {
+  class User {
+    +id, email, username
+    +password_hash
+    +coin_balance
+    +reading_seconds
+    +settings_json
+  }
+  class Session {
+    +token(散列)
+    +expires_at
+  }
+  class Captcha {
+    +id, purpose, answer
+    +expires_at, consumed_at
+  }
+  class Book {
+    +id, title, author
+    +visibility, format
+    +file_size, word_count
+    +chapter_count, heat
+  }
+  class Chapter {
+    +chapter_index
+    +title, content
+    +word_count
+  }
+  class ShelfItem {
+    +created_at
+  }
+  class ReadingProgress {
+    +offset_value
+    +progress_ratio
+    +last_read_at
+  }
+  class Bookmark {
+    +chapter_id
+    +offset_value
+  }
+  class Highlight {
+    +start_offset, end_offset
+    +note
+  }
+  class Theme {
+    +code, name, kind
+    +background, text_color
+    +font_family, price_coins
+  }
+  class CoinLedger {
+    +delta, balance_after
+    +reason, ref_id
+  }
+  class Tip {
+    +coins
+  }
+  class RechargeOrder {
+    +package_code, coins
+  }
+}
+
+User "1" -- "0..*" Session
+User "1" -- "0..*" Book : 上传 >
+Book "1" *-- "1..*" Chapter : 聚合 >
+User "1" -- "0..*" ShelfItem : 收藏 >
+ShelfItem "*" -- "1" Book
+User "1" -- "0..*" ReadingProgress
+User "1" -- "0..*" Bookmark
+User "1" -- "0..*" Highlight
+User "1" -- "0..*" Theme : 自定义 >
+User "1" -- "0..*" CoinLedger
+User "1" -- "0..*" Tip
+User "1" -- "0..*" RechargeOrder
+User "1" -- "0..*" Captcha
+
+BLogin --> CAuth
+BConsole --> CLib
+BReader --> CRead
+BAccount --> CWallet
+BAccount --> CTheme
+CAuth ..> User
+CAuth ..> Session
+CAuth ..> Captcha
+CLib ..> Book
+CLib ..> Chapter
+CRead ..> ReadingProgress
+CRead ..> Bookmark
+CRead ..> Highlight
+CWallet ..> CoinLedger
+CWallet ..> Tip
+CWallet ..> RechargeOrder
+CTheme ..> Theme
+@enduml
